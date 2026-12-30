@@ -1,0 +1,6 @@
+[
+  { "sku": "BX-100", "name": "Archive box", "bin": "A1", "qty": 40, "unitCost": 120 },
+  { "sku": "TP-210", "name": "Packing tape", "bin": "A3", "qty": 96, "unitCost": 85 },
+  { "sku": "LB-005", "name": "Label roll (old size)", "bin": "C2", "qty": 12, "unitCost": 300, "discontinued": true },
+  { "sku": "WR-330", "name": "Pallet wrap", "bin": "B1", "qty": 18, "unitCost": 640 }
+]
