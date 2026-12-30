@@ -10,6 +10,11 @@ const catalog = loadCatalog([
   { sku: 'B', name: 'b', qty: 2, unitCost: 1000 },
 ]);
 
+const withDiscontinued = loadCatalog([
+  { sku: 'A', name: 'a', qty: 5, unitCost: 100 },
+  { sku: 'OLD', name: 'old', qty: 12, unitCost: 300, discontinued: true },
+]);
+
 test('adds up repeat scans', () => {
   assert.equal(tallyScans([{ sku: 'A', qty: 3 }, { sku: 'A' }]).get('A'), 4);
 });
@@ -35,18 +40,13 @@ test('tidies hand typed codes and rejects negative stock', () => {
   assert.throws(() => loadCatalog([{ sku: 'A', qty: -1 }]), /bad qty/);
 });
 
-const withDiscontinued = loadCatalog([
-  { sku: 'A', name: 'a', qty: 5, unitCost: 100 },
-  { sku: 'OLD', name: 'old', qty: 12, unitCost: 300, discontinued: true },
-]);
-
 test('leaves discontinued items out of the report and the net difference', () => {
   const report = renderReport(differences(withDiscontinued, tallyScans([{ sku: 'A', qty: 4 }])));
   assert.doesNotMatch(report, /OLD/);
   assert.match(report, /Net difference: -£1\.00/);
 });
 
-test('a scanned discontinued item is neither a difference nor "not in the system"', () => {
+test('ignores scans of discontinued items', () => {
   const totals = tallyScans([{ sku: 'A', qty: 5 }, { sku: 'old', qty: 3 }]);
   const result = differences(withDiscontinued, totals);
   assert.deepEqual(result, { rows: [], unknown: [] });
